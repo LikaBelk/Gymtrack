@@ -7,7 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="GYMTRACK">
-<link rel="manifest" href="./manifest.webmanifest">
+<link rel="manifest" href="/Gymtrack/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/Gymtrack/icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
 <title>GYMTRACK</title>
 <style>
@@ -159,7 +160,7 @@ input:focus,select:focus{outline:2px solid #75e3d477;border-color:var(--accent)}
 </style>
 </head>
 <body>
-<header><div><h1>GYM<span>TRACK</span></h1><div class="sub">Твой личный дневник тренировок</div></div><div class="sub">v0.5.25 • твой дневник тренировок</div></header>
+<header><div><h1>GYM<span>TRACK</span></h1><div class="sub">Твой личный дневник тренировок</div></div><div class="sub">v0.5.26 • твой дневник тренировок</div></header>
 <main id="app"></main>
 <nav class="tabs" aria-label="Основная навигация">
 <button type="button" data-tab="home" class="active" aria-current="page"><b aria-hidden="true">⌂</b><span>Главная</span></button>
@@ -661,7 +662,7 @@ render();
 </script>
 <script>
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(err => console.warn("Не удалось включить офлайн-режим:", err)));
+  window.addEventListener("load", () => navigator.serviceWorker.register("/Gymtrack/service-worker.js", { scope: "/Gymtrack/" }).catch(err => console.warn("Не удалось включить офлайн-режим:", err)));
 }
 </script>
 </body></html>

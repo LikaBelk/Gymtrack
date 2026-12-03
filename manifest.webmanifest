@@ -1,18 +1,38 @@
 {
-  "id": "./",
+  "id": "/Gymtrack/",
   "name": "GYMTRACK — дневник тренировок",
   "short_name": "GYMTRACK",
   "description": "Твой личный дневник тренировок и прогресса",
   "lang": "ru",
-  "start_url": "./index.html",
-  "scope": "./",
+  "start_url": "/Gymtrack/",
+  "scope": "/Gymtrack/",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait",
   "background_color": "#101117",
   "theme_color": "#101117",
+  "prefer_related_applications": false,
   "icons": [
-    {"src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "./icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "/Gymtrack/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/Gymtrack/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/Gymtrack/icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

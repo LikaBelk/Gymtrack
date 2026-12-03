@@ -1,41 +1,60 @@
-const CACHE_NAME = 'gymtrack-v0.5.25-shell';
+const CACHE_NAME = 'gymtrack-v0.5.26-shell';
+const BASE = '/Gymtrack/';
 const APP_SHELL = [
-  './',
-  './index.html',
-  './manifest.webmanifest',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/icon-512-maskable.png',
-  './assets/pulldown.jpg',
-  './assets/adduction.jpg',
-  './assets/legpress_end.webp',
-  './assets/legpress_start.webp',
-  './assets/equipment-placeholder.jpg.svg',
-  './assets/legpress.jpg',
-  './assets/hyperextension.jpg',
-  './assets/legpress_muscles.webp',
-  './assets/legcurl.jpg'
+  BASE,
+  BASE + 'index.html',
+  BASE + 'manifest.webmanifest',
+  BASE + 'icons/icon-192.png',
+  BASE + 'icons/icon-512.png',
+  BASE + 'icons/icon-512-maskable.png',
+  BASE + 'assets/pulldown.jpg',
+  BASE + 'assets/adduction.jpg',
+  BASE + 'assets/legpress_end.webp',
+  BASE + 'assets/legpress_start.webp',
+  BASE + 'assets/equipment-placeholder.jpg.svg',
+  BASE + 'assets/legpress.jpg',
+  BASE + 'assets/hyperextension.jpg',
+  BASE + 'assets/legpress_muscles.webp',
+  BASE + 'assets/legcurl.jpg'
 ];
+
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.addAll(APP_SHELL);
+    await self.skipWaiting();
+  })());
 });
+
 self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('gymtrack-') && key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key.startsWith('gymtrack-') && key !== CACHE_NAME).map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
+
 self.addEventListener('fetch', event => {
   const request = event.request;
-  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
-  event.respondWith(caches.match(request).then(cached => {
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin || !url.pathname.startsWith(BASE)) return;
+
+  event.respondWith((async () => {
+    const cached = await caches.match(request);
     if (cached) return cached;
-    return fetch(request).then(response => {
+    try {
+      const response = await fetch(request);
       if (response && response.ok) {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+        const cache = await caches.open(CACHE_NAME);
+        cache.put(request, response.clone());
       }
       return response;
-    }).catch(() => {
-      if (request.mode === 'navigate') return caches.match('./index.html');
-      throw new Error('Ресурс недоступен офлайн');
-    });
-  }));
+    } catch (error) {
+      if (request.mode === 'navigate') {
+        return (await caches.match(BASE + 'index.html')) || Response.error();
+      }
+      return Response.error();
+    }
+  })());
 });
