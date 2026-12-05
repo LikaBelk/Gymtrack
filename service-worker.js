@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gymtrack-v0.6.83-shell';
+const CACHE_NAME = 'gymtrack-v0.7.10-upcoming-workout';
 
 const BASE = '/Gymtrack/';
 
