@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gymtrack-v0.6.77-shell';
+const CACHE_NAME = 'gymtrack-v0.6.83-shell';
 
 const BASE = '/Gymtrack/';
 
@@ -17,7 +17,8 @@ const APP_SHELL = [
   BASE + 'assets/legpress.jpg',
   BASE + 'assets/hyperextension.jpg',
   BASE + 'assets/legpress_muscles.webp',
-  BASE + 'assets/legcurl.jpg'
+  BASE + 'assets/legcurl.jpg',
+  BASE + 'assets/muscle-map-realistic.png'
 ];
 
 self.addEventListener('install', event => {

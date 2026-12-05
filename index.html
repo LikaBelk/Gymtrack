@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
+<!-- GYMTRACK v0.6.82: goals moved into profile; muscle body map added -->
 <!-- GYMTRACK v0.6.62: goal upsert, deduplication and workout-style target weight steppers -->
 <!-- GYMTRACK v0.6.62: restore missing goalsManagerHTML that caused Progress tab render failure -->
 <!-- GYMTRACK v0.6.62: show unified main goal on home dashboard and clear cached weight on progress reset -->
@@ -15,7 +16,7 @@
 <!-- GYMTRACK v0.6.62: enlarged atlas muscle crops; removed inset turquoise frames from 16 images -->
 <!-- GYMTRACK v0.6.62: library search cards use each exercise's anatomical atlas image -->
 <!-- GYMTRACK v0.6.69: reliable previous set carry-over and per-set template setup -->
-<!-- GYMTRACK v0.6.72: Berry Glass visual refresh for home and progress, light and dark themes -->
+<!-- GYMTRACK v0.6.78: Berry Glass visual refresh for home and progress, light and dark themes -->
 <!-- GYMTRACK v0.6.75: berry + liquid glass decorative layers -->
 <!-- GYMTRACK v0.6.62: compact one-image anatomy cards -->
 <!-- GYMTRACK v0.6.62: biceps curl and rowing anatomy images unified to atlas style -->
@@ -29,7 +30,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
-<title>GYMTRACK v0.6.72</title>
+<title>GYMTRACK v0.6.80</title>
 <style>
 :root{--bg:#101117;--panel:#1a1b25;--panel2:#242532;--text:#f5f3f8;--muted:#a7a4b5;--accent:#59e3a2;--pink:#f27fbd;--purple:#b66af0;--line:#343342;--danger:#ff7777}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -342,7 +343,7 @@ input:focus,select:focus{outline:2px solid #75e3d477;border-color:var(--accent)}
 
 
 
-/* GYMTRACK v0.6.72 — Berry Glass visual refresh (home + progress, both themes) */
+/* GYMTRACK v0.6.78 — Berry Glass visual refresh (home + progress, both themes) */
 :root{
  --bg:#0d1728;--panel:#172337;--panel2:#203149;--text:#f2f5fb;--muted:#aab8ca;
  --accent:#72e0e7;--pink:#f39acb;--purple:#b7a0f4;--line:#34445d;
@@ -420,7 +421,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#26364f88 0%,transparent 34%),r
 
 
 
-/* GYMTRACK v0.6.72 — Berry Glass: structural home + progress redesign */
+/* GYMTRACK v0.6.78 — Berry Glass: structural home + progress redesign */
 :root{--bg:#101827;--panel:#192438;--panel2:#22334a;--text:#f7f3fb;--muted:#b3b8ca;--accent:#65dfd7;--pink:#f39acb;--purple:#b7a0f4;--line:#3a4860}
 body{background:radial-gradient(ellipse at 4% 2%,rgba(73,185,218,.16),transparent 34%),radial-gradient(ellipse at 96% 18%,rgba(231,112,177,.13),transparent 32%),linear-gradient(160deg,#101827,#151b2d 52%,#1b1a31);background-attachment:fixed}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 85% 72%,rgba(102,202,229,.07),transparent 23%),radial-gradient(circle at 8% 82%,rgba(238,145,194,.07),transparent 24%)}
@@ -466,7 +467,7 @@ button{transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}butt
 @media(max-width:390px){.welcome-hero{padding:20px 17px;min-height:205px}.welcome-hero h2{font-size:24px}.progress-hero{padding:20px 18px}.progress-hero h2{font-size:26px}.card{padding:15px;border-radius:20px}}
 
 
-/* GYMTRACK v0.6.72 — unified Berry Glass design system across every section */
+/* GYMTRACK v0.6.78 — unified Berry Glass design system across every section */
 :root{
  --bg:#111a2b;--panel:#1b2940;--panel2:#243650;--text:#f6f3fa;--muted:#b7bfd0;
  --accent:#72ded8;--pink:#f0a0ca;--purple:#b9a2ed;--line:rgba(207,218,244,.17);
@@ -699,6 +700,95 @@ body::before{
 :root[data-theme="light"] .week-calendar-day{background:#ffffffb8;border-color:#e7dce9;color:#3e3a50}
 :root[data-theme="light"] .week-calendar-day.selected{background:#f8eaf3;border-color:#c77ba8}
 :root[data-theme="light"] .week-date b{color:#3e3a50}
+
+
+
+/* GYMTRACK v0.6.79 — weekly calendar actions */
+/* GYMTRACK v0.6.80 — personal records */
+.week-calendar-list{gap:9px;padding:2px 1px 4px}
+.week-calendar-day{
+ position:relative;overflow:hidden;grid-template-columns:58px minmax(0,1fr);gap:12px;
+ padding:12px 13px;border-radius:17px;border:1px solid rgba(211,174,207,.24);
+ background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:transform .16s ease,border-color .16s ease,background .16s ease;
+}
+.week-calendar-day:active{transform:scale(.992)}
+.week-calendar-day:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 4px 4px 0;background:rgba(184,158,207,.32)}
+.week-calendar-day.selected{border-color:#e6a8ce;background:linear-gradient(120deg,rgba(225,157,197,.19),rgba(174,157,220,.13));box-shadow:0 0 0 1px rgba(226,165,204,.12),inset 0 1px 0 #ffffff12}
+.week-calendar-day.today:before{background:linear-gradient(#e9a6cc,#b9a7e8)}
+.week-calendar-day:has(.week-status-dot):before{background:linear-gradient(#e9a6cc,#b9a7e8)}
+.week-date{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:42px;font-size:11px;letter-spacing:.25px}
+.week-date b{font-size:23px;line-height:1.05;font-weight:800;letter-spacing:-.7px}
+.week-day-content{padding:1px 0;min-width:0}
+.week-day-title{font-size:13px;line-height:1.35;gap:7px;margin:0 0 7px;color:var(--text)}
+.week-exercises{list-style:none;padding:0;margin:0;display:grid;gap:5px;font-size:11px;line-height:1.35;color:var(--muted)}
+.week-exercises li{position:relative;padding-left:13px;overflow-wrap:anywhere}
+.week-exercises li:before{content:"";position:absolute;left:1px;top:.48em;width:5px;height:5px;border-radius:50%;background:linear-gradient(135deg,#e9a6cc,#b9a7e8)}
+.week-status-dot{width:8px;height:8px;border-radius:50%;background:#e8a4c9;box-shadow:0 0 0 3px rgba(232,164,201,.13)}
+.week-status-dot.done{background:#75d7b2;box-shadow:0 0 0 3px rgba(117,215,178,.14)}
+.week-rest{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:20px;background:#ffffff09;font-size:10px;color:var(--muted)}
+.week-calendar-day:has(.week-rest){padding-top:10px;padding-bottom:10px}
+:root[data-theme="light"] .week-calendar-day{
+ background:linear-gradient(125deg,rgba(255,255,255,.94),rgba(255,244,250,.91) 58%,rgba(246,241,255,.92));
+ border-color:rgba(221,190,216,.72);box-shadow:0 4px 13px rgba(172,130,166,.075),inset 0 1px 0 #fff;
+}
+:root[data-theme="light"] .week-calendar-day.selected{background:linear-gradient(125deg,#ffe8f3,#f1e8fb 68%,#e8f7f4);border-color:#d98db9;box-shadow:0 5px 16px rgba(205,139,180,.15),inset 0 1px 0 #fff}
+:root[data-theme="light"] .week-calendar-day.today .week-date{color:#bd6d9d}
+:root[data-theme="light"] .week-date b{color:#51435a}
+:root[data-theme="light"] .week-day-title{color:#51435a}
+:root[data-theme="light"] .week-exercises{color:#817489}
+:root[data-theme="light"] .week-rest{background:rgba(222,207,226,.32);color:#95869a}
+:root[data-theme="light"] .week-calendar-day:before{background:linear-gradient(#e7a5c9,#c4b1e6)}
+@media(max-width:390px){.week-calendar-day{grid-template-columns:48px minmax(0,1fr);gap:9px;padding:10px}.week-date b{font-size:21px}.week-day-title{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.week-calendar-day{transition:none}}
+
+
+/* GYMTRACK v0.6.79 — direct weekly calendar actions */
+.week-calendar-day{display:block;padding:0;}
+.week-day-main{width:100%;display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:start;text-align:left;background:transparent!important;color:inherit!important;border:0!important;border-radius:inherit!important;box-shadow:none!important;padding:12px 13px 8px;}
+.week-day-actions{display:flex;gap:8px;padding:0 13px 11px 83px;}
+.week-start-btn,.week-remove-btn{min-height:34px;padding:7px 12px;border-radius:11px;font-size:11px;font-weight:700;}
+.week-start-btn{background:linear-gradient(110deg,#e9a6cc,#b9a7e8)!important;color:#34253b!important;box-shadow:0 3px 10px rgba(205,139,180,.18)!important;}
+.week-remove-btn{background:rgba(255,255,255,.07)!important;color:var(--muted)!important;border:1px solid var(--line)!important;box-shadow:none!important;}
+:root[data-theme="light"] .week-day-main{color:#51435a!important;}
+:root[data-theme="light"] .week-remove-btn{background:rgba(255,255,255,.65)!important;color:#887b8d!important;border-color:#e5d8e6!important;}
+@media(max-width:390px){.week-day-main{grid-template-columns:48px minmax(0,1fr);gap:9px;padding:10px 10px 7px}.week-day-actions{padding-left:67px;padding-right:10px}}
+
+
+/* GYMTRACK v0.6.80 — personal records cards */
+.records-section{margin:14px 0 18px}
+.records-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 10px}
+.records-section-head h3{margin:0;font-size:17px}
+.records-total{font-size:11px;color:var(--muted);padding:5px 9px;border-radius:20px;background:#ffffff10}
+.records-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.record-card{min-width:0;padding:13px;border-radius:18px;border:1px solid rgba(226,166,202,.24);background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025));box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.record-card-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
+.record-icon{width:29px;height:29px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(135deg,#e9a6cc55,#b9a7e855);font-size:15px}
+.record-label{font-size:10px;color:var(--muted);text-align:right}
+.record-value{font-size:22px;font-weight:850;letter-spacing:-.7px;line-height:1.15;overflow-wrap:anywhere}
+.record-name{font-size:12px;font-weight:750;margin-top:6px;line-height:1.3}
+.record-date{font-size:10px;color:var(--muted);margin-top:4px}
+.records-list{display:grid;gap:8px;margin-top:10px}
+.record-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;background:#ffffff08;border:1px solid var(--line)}
+.record-row-name{min-width:0;font-size:12px;font-weight:700}
+.record-row-meta{font-size:10px;color:var(--muted);margin-top:3px}
+.record-row-value{white-space:nowrap;font-size:13px;font-weight:800;color:var(--pink)}
+:root[data-theme="light"] .record-card{background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,241,249,.9) 60%,rgba(244,239,255,.9));border-color:#e8cadd;box-shadow:0 7px 18px rgba(181,128,165,.09),inset 0 1px 0 #fff}
+:root[data-theme="light"] .record-total,:root[data-theme="light"] .records-total{background:#f4e8f1;color:#826b83}
+:root[data-theme="light"] .record-row{background:#fff9fc;border-color:#eadce8}
+@media(max-width:350px){.records-grid{grid-template-columns:1fr}.record-card{padding:12px}}
+
+
+/* v0.6.81 — muscle group analytics, Berry Glass */
+.muscle-analytics{margin:14px 0;background:linear-gradient(145deg,rgba(68,45,79,.42),rgba(31,52,75,.38));border:1px solid rgba(220,157,205,.25);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.muscle-analytics-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}.muscle-analytics-heading h3{margin:3px 0;font-size:18px}.muscle-analytics-heading p{margin:3px 0}.muscle-analytics-badge{white-space:nowrap;border:1px solid rgba(226,166,202,.3);background:rgba(232,166,209,.12);padding:6px 9px;border-radius:20px;font-size:11px;color:var(--pink)}
+.muscle-analytics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.muscle-analytics-tile{min-width:0;padding:12px;border-radius:16px;border:1px solid rgba(218,169,215,.18);background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}.muscle-tile-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.muscle-tile-icon{font-size:19px}.muscle-tile-count{font-size:19px;font-weight:750;color:var(--pink)}.muscle-analytics-tile>b{font-size:13px}.muscle-meter{height:6px;border-radius:8px;background:rgba(150,135,170,.2);overflow:hidden;margin:9px 0 7px}.muscle-meter i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#e78cbd,#b69aff,#8bd9d0)}.muscle-examples{font-size:10px;line-height:1.35;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}.muscle-analytics-note{line-height:1.45;margin:12px 2px 0}
+:root[data-theme="light"] .muscle-analytics{background:linear-gradient(145deg,rgba(255,239,248,.94),rgba(244,239,255,.92) 58%,rgba(232,250,249,.9));border-color:rgba(226,166,202,.5);box-shadow:0 10px 26px rgba(190,126,169,.1),inset 0 1px 0 #fff}
+:root[data-theme="light"] .muscle-analytics-tile{background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(255,244,250,.82));border-color:rgba(226,184,211,.55);box-shadow:inset 0 1px 0 #fff}
+@media(max-width:360px){.muscle-analytics-grid{grid-template-columns:1fr}.muscle-analytics-heading{flex-direction:column}}
+
+
+.body-map-card{overflow:hidden}.body-map-realistic{width:100%;max-width:560px;margin:12px auto 10px;border-radius:16px;overflow:hidden;background:#08090d}.body-map-realistic img{display:block;width:100%;height:auto;object-fit:contain}.body-map-figures{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:390px;margin:12px auto 8px;text-align:center}.body-map-figures>div{display:flex;flex-direction:column;align-items:center;gap:4px}.muscle-body-svg{width:100%;max-width:160px;height:auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,.12))}.body-map-legend{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px}.body-map-row{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:13px;background:var(--surface2);font-size:12px}.body-map-row span{display:flex;align-items:center;gap:7px}.body-map-row i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(242,164,208,.65)}.body-map-row b{color:var(--accent);font-size:13px}@media(max-width:360px){.body-map-legend{grid-template-columns:1fr}}
 
 </style>
 <!-- GYMTRACK v0.6.24: complete muscle catalog and consistent anatomy details -->
@@ -1053,7 +1143,8 @@ function assignTemplateToDate(key,value){if(!value){delete data.calendarPlans[ke
 function removeCalendarPlan(key){if(!confirm('Убрать тренировку из этого дня? История уже выполненных занятий не изменится.'))return;delete data.calendarPlans[key];save();render()}
 function moveCalendarPlan(fromKey){const plan=data.calendarPlans[fromKey];if(!plan){alert('На эту дату нет запланированной тренировки.');return}if(plan.status==='inProgress'){alert('Нельзя перенести тренировку, которая уже выполняется.');return}const raw=prompt('На какую дату перенести тренировку? Введи дату в формате ДД.ММ.ГГГГ.');if(!raw)return;const m=raw.trim().match(/^(\d{1,2})[.\-/](\d{1,2})[.\-/](\d{4})$/);if(!m){alert('Проверь формат даты: например, 08.12.2026.');return}const target=new Date(Number(m[3]),Number(m[2])-1,Number(m[1]));if(target.getFullYear()!==Number(m[3])||target.getMonth()!==Number(m[2])-1||target.getDate()!==Number(m[1])){alert('Такой даты не существует.');return}const toKey=dateKey(target);if(toKey===fromKey){alert('Это уже выбранная дата.');return}if(data.calendarPlans[toKey]||completedLogForDate(toKey)){if(!confirm('На новой дате уже есть тренировка или запись. Заменить назначение?'))return;if(data.calendarPlans[toKey]?.status==='inProgress'){alert('На новой дате уже выполняется тренировка.');return}}data.calendarPlans[toKey]={...plan,status:'planned'};delete data.calendarPlans[fromKey];save();calendarSelected=target;calendarCursor=new Date(target.getFullYear(),target.getMonth(),1);render()}
 function startPlannedWorkout(key){const t=plannedTemplateForDate(new Date(...key.split('-').map((v,i)=>i===1?Number(v)-1:Number(v))));if(!t){calendarSelect(key);return}const wid=Date.now();data.workouts.push({id:wid,name:t.name,items:JSON.parse(JSON.stringify(t.items)),scheduledDate:key,templateId:t.id,isSession:true});data.calendarPlans[key]={templateId:t.id,status:'inProgress'};save();openWorkout(wid)}
-function workoutCalendarHTML(){const y=calendarCursor.getFullYear(),m=calendarCursor.getMonth(),today=new Date();const key=dateKey(calendarSelected),selectedTemplate=plannedTemplateForDate(calendarSelected),done=completedLogForDate(key);let heading='',body='';if(calendarView==='month'){const first=new Date(y,m,1),offset=(first.getDay()+6)%7,start=new Date(y,m,1-offset);let cells='';for(let i=0;i<42;i++){const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),k=dateKey(d),t=plannedTemplateForDate(d),log=completedLogForDate(k),plan=data.calendarPlans[k],outside=d.getMonth()!==m;const status=log?'completed':plan?.status==='inProgress'?'inprogress':t?'planned':'';cells+=`<button class="calendar-day ${outside?'outside':''} ${sameDate(d,today)?'today':''} ${sameDate(d,calendarSelected)?'selected':''} ${status}" onclick="calendarDayClick('${k}')"><span class="daynum">${d.getDate()}</span>${status?`<i class="daydot"></i>`:''}${t?`<span class="daylabel">${esc(t.name)}</span>`:log?`<span class="daylabel">Выполнена</span>`:''}</button>`}heading=`${monthNames[m]} ${y}`;body=`<div class="calendar-grid">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<div class="calendar-weekday">${x}</div>`).join('')}${cells}</div>`;}else{const monday=new Date(calendarSelected.getFullYear(),calendarSelected.getMonth(),calendarSelected.getDate()-((calendarSelected.getDay()+6)%7)),sunday=new Date(monday.getFullYear(),monday.getMonth(),monday.getDate()+6);const fmt=d=>d.toLocaleDateString('ru-RU',{day:'numeric',month:'short'});heading=`${fmt(monday)} — ${fmt(sunday)} ${sunday.getFullYear()}`;let rows='';for(let i=0;i<7;i++){const d=new Date(monday.getFullYear(),monday.getMonth(),monday.getDate()+i),k=dateKey(d),t=plannedTemplateForDate(d),log=completedLogForDate(k),plan=data.calendarPlans[k],isDone=!!log,items=isDone?calendarExerciseNames(log.items):t?calendarExerciseNames(t.items):[];const title=isDone?(log.name||'Тренировка'):t?t.name:plan?.status==='inProgress'?'Тренировка выполняется':'Отдых';rows+=`<button type="button" class="week-calendar-day ${sameDate(d,calendarSelected)?'selected':''} ${sameDate(d,today)?'today':''}" onclick="calendarDayClick('${k}')"><span class="week-date">${d.toLocaleDateString('ru-RU',{weekday:'short'})}<b>${d.getDate()}</b></span><span class="week-day-content"><span class="week-day-title">${items.length?`<i class="week-status-dot ${isDone?'done':''}"></i>`:''}${esc(title)}${isDone?'<span class="success-text small">✓</span>':''}</span>${items.length?`<ol class="week-exercises">${items.map(n=>`<li>${esc(n)}</li>`).join('')}</ol>`:`<span class="week-rest">${plan?.status==='inProgress'?'Открой день, чтобы продолжить':'Без запланированной тренировки'}</span>`}</span></button>`}body=`<div class="week-calendar-list">${rows}</div>`;}return `<section class="calendar-card"><div class="calendar-view-switch" role="group" aria-label="Вид календаря"><button type="button" class="${calendarView==='month'?'active':''}" onclick="setCalendarView('month')">Месяц</button><button type="button" class="${calendarView==='week'?'active':''}" onclick="setCalendarView('week')">Неделя</button></div><div class="calendar-head"><strong>${heading}</strong><div class="calendar-nav"><button class="secondary" onclick="calendarMove(-1)" aria-label="Предыдущий ${calendarView==='week'?'неделя':'месяц'}">‹</button><button class="secondary" onclick="calendarMove(1)" aria-label="Следующий ${calendarView==='week'?'неделя':'месяц'}">›</button></div></div>${body}${calendarView==='month'?`<div class="calendar-legend"><i></i> Запланирована <i class="legend-done"></i> Выполнена</div>`:''}${calendarSelectedDetails(key,selectedTemplate,done)}</section>`}
+function resumePlannedWorkout(key){const w=(data.workouts||[]).find(x=>x.scheduledDate===key&&x.isSession);if(w){openWorkout(w.id);return}const t=plannedTemplateForDate(new Date(...key.split('-').map((v,i)=>i===1?Number(v)-1:Number(v))));if(t){startPlannedWorkout(key);return}calendarSelect(key)}
+function workoutCalendarHTML(){const y=calendarCursor.getFullYear(),m=calendarCursor.getMonth(),today=new Date();const key=dateKey(calendarSelected),selectedTemplate=plannedTemplateForDate(calendarSelected),done=completedLogForDate(key);let heading='',body='';if(calendarView==='month'){const first=new Date(y,m,1),offset=(first.getDay()+6)%7,start=new Date(y,m,1-offset);let cells='';for(let i=0;i<42;i++){const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),k=dateKey(d),t=plannedTemplateForDate(d),log=completedLogForDate(k),plan=data.calendarPlans[k],outside=d.getMonth()!==m;const status=log?'completed':plan?.status==='inProgress'?'inprogress':t?'planned':'';cells+=`<button class="calendar-day ${outside?'outside':''} ${sameDate(d,today)?'today':''} ${sameDate(d,calendarSelected)?'selected':''} ${status}" onclick="calendarDayClick('${k}')"><span class="daynum">${d.getDate()}</span>${status?`<i class="daydot"></i>`:''}${t?`<span class="daylabel">${esc(t.name)}</span>`:log?`<span class="daylabel">Выполнена</span>`:''}</button>`}heading=`${monthNames[m]} ${y}`;body=`<div class="calendar-grid">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<div class="calendar-weekday">${x}</div>`).join('')}${cells}</div>`;}else{const monday=new Date(calendarSelected.getFullYear(),calendarSelected.getMonth(),calendarSelected.getDate()-((calendarSelected.getDay()+6)%7)),sunday=new Date(monday.getFullYear(),monday.getMonth(),monday.getDate()+6);const fmt=d=>d.toLocaleDateString('ru-RU',{day:'numeric',month:'short'});heading=`${fmt(monday)} — ${fmt(sunday)} ${sunday.getFullYear()}`;let rows='';for(let i=0;i<7;i++){const d=new Date(monday.getFullYear(),monday.getMonth(),monday.getDate()+i),k=dateKey(d),t=plannedTemplateForDate(d),log=completedLogForDate(k),plan=data.calendarPlans[k],isDone=!!log,items=isDone?calendarExerciseNames(log.items):t?calendarExerciseNames(t.items):[];const title=isDone?(log.name||'Тренировка'):t?t.name:plan?.status==='inProgress'?'Тренировка выполняется':'Отдых';rows+=`<article class="week-calendar-day ${sameDate(d,calendarSelected)?'selected':''} ${sameDate(d,today)?'today':''}"><button type="button" class="week-day-main" onclick="calendarDayClick('${k}')"><span class="week-date">${d.toLocaleDateString('ru-RU',{weekday:'short'})}<b>${d.getDate()}</b></span><span class="week-day-content"><span class="week-day-title">${items.length?`<i class="week-status-dot ${isDone?'done':''}"></i>`:''}${esc(title)}${isDone?'<span class="success-text small">✓</span>':''}</span>${items.length?`<ol class="week-exercises">${items.map(n=>`<li>${esc(n)}</li>`).join('')}</ol>`:`<span class="week-rest">${plan?.status==='inProgress'?'Тренировка уже начата':'Без запланированной тренировки'}</span>`}</span></button>${!isDone&&t?`<div class="week-day-actions"><button type="button" class="week-start-btn" onclick="${plan?.status==='inProgress'?`resumePlannedWorkout('${k}')`:`startPlannedWorkout('${k}')`}">${plan?.status==='inProgress'?'Продолжить':'▶ Начать'}</button>${plan?.status!=='inProgress'?`<button type="button" class="week-remove-btn" onclick="removeCalendarPlan('${k}')" aria-label="Убрать тренировку из календаря">Убрать</button>`:''}</div>`:''}</article>`}body=`<div class="week-calendar-list">${rows}</div>`;}return `<section class="calendar-card"><div class="calendar-view-switch" role="group" aria-label="Вид календаря"><button type="button" class="${calendarView==='month'?'active':''}" onclick="setCalendarView('month')">Месяц</button><button type="button" class="${calendarView==='week'?'active':''}" onclick="setCalendarView('week')">Неделя</button></div><div class="calendar-head"><strong>${heading}</strong><div class="calendar-nav"><button class="secondary" onclick="calendarMove(-1)" aria-label="Предыдущий ${calendarView==='week'?'неделя':'месяц'}">‹</button><button class="secondary" onclick="calendarMove(1)" aria-label="Следующий ${calendarView==='week'?'неделя':'месяц'}">›</button></div></div>${body}${calendarView==='month'?`<div class="calendar-legend"><i></i> Запланирована <i class="legend-done"></i> Выполнена</div>`:''}${calendarSelectedDetails(key,selectedTemplate,done)}</section>`}
 
 function achievementStats(){
  const logs=(data.logs||[]).filter(x=>x&&x.date).slice().sort((a,b)=>new Date(a.date)-new Date(b.date));
@@ -1074,7 +1165,78 @@ function achievementStats(){
  ];
  return {defs,unlocked:defs.filter(x=>x.progress>=x.need).length,total:defs.length,cardio:cardioLogs.length,days:days.size};
 }
-function awardsHTML(){const a=achievementStats();return `<h2>Мои награды</h2><p class="muted small">Медали открываются автоматически по мере того, как ты тренируешься. Ничего не нужно отмечать вручную.</p><section class="card awards-summary"><div class="awards-trophy">🏅</div><div><div class="big">${a.unlocked} / ${a.total}</div><b>Наград получено</b><div class="muted small">Продолжай в своём темпе — каждая тренировка имеет значение.</div></div></section><div class="awards-grid">${a.defs.map(x=>{const done=x.progress>=x.need;return `<article class="award-card ${done?'unlocked':'locked'}"><div class="award-medal">${done?x.icon:'🔒'}</div><div class="award-name">${x.name}</div><div class="muted small">${x.desc}</div><div class="award-track"><i style="width:${Math.round(x.progress/x.need*100)}%"></i></div><div class="award-count">${x.progress} / ${x.need} ${x.unit}${done?' · Получена':''}</div></article>`}).join('')}</div><div class="muted small" style="margin:14px 2px">Кардио учитывается по упражнениям, распознанным в истории как кардио (например, дорожка, эллипс, лестница или гребля). Если название пользовательского упражнения нестандартное, оно может не попасть в эту категорию.</div>`}
+function personalRecords(){
+ const bestByExercise=new Map();
+ const logs=(data.logs||[]).filter(l=>l&&l.date).slice().sort((a,b)=>new Date(a.date)-new Date(b.date));
+ logs.forEach(log=>(log.items||[]).forEach(it=>{
+  const exercise=ex(it.exerciseId); if(!it.exerciseId||isCardioExercise(exercise))return;
+  const count=Math.max(1,Math.min(20,Number(it.sets)||3));
+  const sets=Array.from({length:count},(_,i)=>({
+   weight:Math.max(0,Number(it.setWeights&&it.setWeights[i]!=null?it.setWeights[i]:it.weight)||0),
+   reps:Math.max(0,Number(it.setReps&&it.setReps[i]!=null?it.setReps[i]:it.reps)||0)
+  })).filter(x=>x.weight>0&&x.reps>0);
+  if(!sets.length)return;
+  const maxWeight=Math.max(...sets.map(x=>x.weight));
+  const maxRepSet=sets.reduce((a,b)=>b.reps>a.reps?b:a,sets[0]);
+  const volume=sets.reduce((n,x)=>n+x.weight*x.reps,0);
+  const current=bestByExercise.get(it.exerciseId)||{id:it.exerciseId,name:exercise.name,maxWeight:0,maxWeightDate:null,maxReps:0,maxRepsWeight:0,maxRepsDate:null,maxVolume:0,maxVolumeDate:null};
+  if(maxWeight>current.maxWeight){current.maxWeight=maxWeight;current.maxWeightDate=log.date}
+  if(maxRepSet.reps>current.maxReps||(maxRepSet.reps===current.maxReps&&maxRepSet.weight>current.maxRepsWeight)){current.maxReps=maxRepSet.reps;current.maxRepsWeight=maxRepSet.weight;current.maxRepsDate=log.date}
+  if(volume>current.maxVolume){current.maxVolume=volume;current.maxVolumeDate=log.date}
+  bestByExercise.set(it.exerciseId,current);
+ }));
+ return [...bestByExercise.values()].sort((a,b)=>new Date(b.maxWeightDate||b.maxRepsDate||0)-new Date(a.maxWeightDate||a.maxRepsDate||0));
+}
+function personalRecordsHTML(){
+ const rows=personalRecords();
+ const weighted=rows.filter(x=>x.maxWeight>0);
+ const total=weighted.length;
+ if(!total)return `<section class="card records-section"><div class="records-section-head"><h3>🏆 Персональные рекорды</h3><span class="records-total">0 упражнений</span></div><div class="empty">Здесь появятся лучшие рабочие веса после сохранения завершённых тренировок.</div></section>`;
+ const cards=weighted.slice(0,4).map(x=>`<article class="record-card"><div class="record-card-top"><span class="record-icon">🏋️</span><span class="record-label">ЛУЧШИЙ ВЕС</span></div><div class="record-value">${x.maxWeight.toLocaleString('ru-RU',{maximumFractionDigits:1})} <small style="font-size:12px;font-weight:650">кг</small></div><div class="record-name">${esc(x.name)}</div><div class="record-date">${x.maxWeightDate?fmtDate(x.maxWeightDate):''}</div></article>`).join('');
+ const rest=weighted.slice(4,16).map(x=>`<div class="record-row"><div style="min-width:0"><div class="record-row-name">${esc(x.name)}</div><div class="record-row-meta">${x.maxWeightDate?fmtDate(x.maxWeightDate):''}</div></div><div class="record-row-value">${x.maxWeight.toLocaleString('ru-RU',{maximumFractionDigits:1})} кг</div></div>`).join('');
+ return `<section class="records-section"><div class="records-section-head"><h3>🏆 Персональные рекорды</h3><span class="records-total">${total} ${total===1?'упражнение':total<5?'упражнения':'упражнений'}</span></div><div class="records-grid">${cards}</div>${rest?`<div class="records-list">${rest}</div>`:''}<div class="muted small" style="margin:8px 3px">Здесь отображается только максимальный сохранённый вес по каждому упражнению. Кардио и упражнения без указанного веса не учитываются.</div></section>`;
+}
+
+function awardsHTML(){const a=achievementStats();return `<h2>Мои награды</h2><p class="muted small">Медали открываются автоматически по мере того, как ты тренируешься. Ничего не нужно отмечать вручную.</p><section class="card awards-summary"><div class="awards-trophy">🏅</div><div><div class="big">${a.unlocked} / ${a.total}</div><b>Наград получено</b><div class="muted small">Продолжай в своём темпе — каждая тренировка имеет значение.</div></div></section>${personalRecordsHTML()}<div class="awards-grid">${a.defs.map(x=>{const done=x.progress>=x.need;return `<article class="award-card ${done?'unlocked':'locked'}"><div class="award-medal">${done?x.icon:'🔒'}</div><div class="award-name">${x.name}</div><div class="muted small">${x.desc}</div><div class="award-track"><i style="width:${Math.round(x.progress/x.need*100)}%"></i></div><div class="award-count">${x.progress} / ${x.need} ${x.unit}${done?' · Получена':''}</div></article>`}).join('')}</div><div class="muted small" style="margin:14px 2px">Кардио учитывается по упражнениям, распознанным в истории как кардио (например, дорожка, эллипс, лестница или гребля). Если название пользовательского упражнения нестандартное, оно может не попасть в эту категорию.</div>`}
+
+
+function muscleAnalyticsHTML(){
+ const groups=[
+  {id:'glutes',name:'Ягодицы',icon:'🍑',match:e=>e.group==='Ягодицы'||e.target==='glutes'},
+  {id:'legs',name:'Ноги',icon:'🦵',match:e=>e.group==='Ноги'||e.target==='legs'},
+  {id:'back',name:'Спина',icon:'〰️',match:e=>e.group==='Спина'||e.target==='back'},
+  {id:'chest',name:'Грудь',icon:'♡',match:e=>e.group==='Грудь'||e.target==='chest'},
+  {id:'shoulders',name:'Плечи',icon:'✧',match:e=>e.group==='Плечи'||e.target==='shoulders'},
+  {id:'arms',name:'Руки',icon:'💪',match:e=>e.group==='Руки'||e.target==='arms'},
+  {id:'core',name:'Пресс и корпус',icon:'◇',match:e=>e.group==='Пресс'||e.target==='core'}
+ ];
+ const logs=(data.logs||[]).filter(l=>l&&l.date);
+ const now=new Date();now.setHours(23,59,59,999);const from=new Date(now);from.setDate(from.getDate()-29);from.setHours(0,0,0,0);
+ const recent=logs.filter(l=>{const d=new Date(l.date);return d>=from&&d<=now;});
+ const stats=groups.map(g=>{const seen=[];recent.forEach(log=>(log.items||[]).forEach(it=>{const e=ex(it.exerciseId);if(e&&g.match(e))seen.push({date:log.date,exercise:e.name});}));const allCount=logs.reduce((n,log)=>n+(log.items||[]).filter(it=>{const e=ex(it.exerciseId);return e&&g.match(e)}).length,0);return {...g,count:seen.length,allCount,days:new Set(seen.map(x=>new Date(x.date).toDateString())).size,examples:[...new Set(seen.map(x=>x.exercise))].slice(0,3)};});
+ const max=Math.max(1,...stats.map(x=>x.count));
+ const total=stats.reduce((n,x)=>n+x.count,0);
+ const cards=stats.map(x=>`<article class="muscle-analytics-tile"><div class="muscle-tile-top"><span class="muscle-tile-icon">${x.icon}</span><span class="muscle-tile-count">${x.count}</span></div><b>${x.name}</b><div class="muscle-meter"><i style="width:${Math.round(x.count/max*100)}%"></i></div><div class="muted small">${x.days} ${x.days===1?'день':'дней'} · ${x.allCount} ${x.allCount===1?'упражнение':'упражнений'} за всё время</div>${x.examples.length?`<div class="muscle-examples">${x.examples.map(esc).join(' · ')}</div>`:'<div class="muscle-examples muted">Пока нет записей</div>'}</article>`).join('');
+ return `<section class="card muscle-analytics"><div class="muscle-analytics-heading"><div><div class="progress-hero-kicker">BODY BALANCE</div><h3>Аналитика мышечных групп</h3><p class="muted small">По сохранённым тренировкам за последние 30 дней</p></div><span class="muscle-analytics-badge">${total} записей</span></div><div class="muscle-analytics-grid">${cards}</div><p class="muted small muscle-analytics-note">Счётчик отражает количество упражнений, отнесённых к основной группе по каталогу GYMTRACK, а не точное измерение физиологической нагрузки. Одно упражнение может задействовать несколько мышц, но здесь учитывается его основная группа.</p></section>`;
+}
+
+
+function muscleBodyMapHTML(){
+ const defs=[
+  {id:'glutes',name:'Ягодицы',match:e=>e.group==='Ягодицы'||e.target==='glutes'},
+  {id:'legs',name:'Ноги',match:e=>e.group==='Ноги'||e.target==='legs'},
+  {id:'back',name:'Спина',match:e=>e.group==='Спина'||e.target==='back'},
+  {id:'chest',name:'Грудь',match:e=>e.group==='Грудь'||e.target==='chest'},
+  {id:'shoulders',name:'Плечи',match:e=>e.group==='Плечи'||e.target==='shoulders'},
+  {id:'arms',name:'Руки',match:e=>e.group==='Руки'||e.target==='arms'},
+  {id:'core',name:'Пресс и корпус',match:e=>e.group==='Пресс'||e.target==='core'}
+ ];
+ const logs=(data.logs||[]).filter(l=>l&&l.date);const now=new Date();now.setHours(23,59,59,999);const from=new Date(now);from.setDate(from.getDate()-29);from.setHours(0,0,0,0);
+ const counts=defs.map(g=>({ ...g,count:logs.filter(l=>new Date(l.date)>=from&&new Date(l.date)<=now).reduce((n,l)=>n+(l.items||[]).filter(it=>{const e=ex(it.exerciseId);return e&&g.match(e)}).length,0)}));
+ const max=Math.max(1,...counts.map(x=>x.count));const fill=id=>{const n=counts.find(x=>x.id===id)?.count||0;return `rgba(242,112,183,${n?(.18+.72*n/max):.10})`};
+ const legend=counts.map(x=>`<div class="body-map-row"><span><i style="background:${fill(x.id)}"></i>${x.name}</span><b>${x.count}</b></div>`).join('');
+ return `<section class="card body-map-card"><div class="row"><div><b>Карта активности мышц</b><div class="muted small">Распределение упражнений за 30 дней</div></div><span class="accent">✧</span></div><div class="body-map-realistic"><img src="./assets/muscle-map-realistic.png" alt="Детальная анатомическая схема мышц: вид спереди и сзади" loading="lazy"></div><div class="body-map-legend">${legend}</div><p class="muted small" style="margin:10px 0 0">Более яркая подсветка означает, что в истории чаще встречались упражнения этой основной группы. Это схема распределения записей, а не медицинская оценка нагрузки мышц.</p></section>`;
+}
 
 function periodComparisonHTML(){
  const now=new Date(),monthStart=new Date(now.getFullYear(),now.getMonth(),1),nextMonth=new Date(now.getFullYear(),now.getMonth()+1,1),prevStart=new Date(now.getFullYear(),now.getMonth()-1,1);
@@ -1155,17 +1317,27 @@ function goalsManagerHTML(){
    <option ${goal==='Поддержание формы'?'selected':''}>Поддержание формы</option>
    <option ${goal==='Общая активность'?'selected':''}>Общая активность</option>
   </select></label>
-  <div class="goal-weight-summary"><div><span class="muted small">Текущий вес</span><b>${current?esc(current)+' кг':'Пока не указан'}</b></div>
-   <button type="button" class="secondary" onclick="document.getElementById('bodyMeasurements')?.scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('mweight')?.focus({preventScroll:true})">Записать вес</button>
-  </div>
+  <div class="goal-weight-summary"><div><span class="muted small">Текущий вес</span><b>${current?esc(current)+' кг':'Пока не указан'}</b></div></div>
+  <label>Текущий вес, кг<input id="personalCurrentWeight" type="number" inputmode="decimal" min="20" max="350" step="0.1" value="${current?esc(current):''}" placeholder="Например, 83.3"></label>
+  <button type="button" class="secondary" onclick="savePersonalCurrentWeight()">Сохранить текущий вес</button>
   <label>Желаемый вес, кг<input id="personalTargetWeight" type="number" inputmode="decimal" min="20" max="350" step="0.1" value="${esc(target)}" placeholder="Например, 75"></label>
-  <div class="muted small">Текущий вес берётся из последнего замера. Чтобы обновить его, добавь запись в истории замеров.</div>
+  <div class="muted small">Текущий вес сохраняется в истории замеров отдельной записью. Его можно обновлять прямо здесь.</div>
   <button type="button" onclick="savePersonalBodyGoal()">Сохранить основную цель</button>
  </div>
  <hr><div class="row"><b>Дополнительные цели</b><span class="muted small">Тренировки и рабочие веса</span></div>
  <div class="goal-add-grid"><button onclick="openGoalEditor('monthly')">＋ План тренировок</button><button class="secondary" onclick="openGoalEditor('exercise')">＋ Цель по упражнению</button></div><div id="goalEditorHost"></div>
  ${(data.goals||[]).length?data.goals.filter(g=>g.type!=='weight').map(g=>goalCardHTML(g,false)).join(''):'<div class="empty">Добавь цель по регулярности тренировок или рабочему весу.</div>'}
  </section>`;
+}
+function savePersonalCurrentWeight(){
+ const input=document.getElementById('personalCurrentWeight');
+ const raw=(input?.value||'').trim();
+ if(!raw||!Number.isFinite(Number(raw))||Number(raw)<20||Number(raw)>350){alert('Укажи текущий вес от 20 до 350 кг.');input?.focus();return;}
+ const weight=Number(raw);
+ data.measurements=data.measurements||[];
+ data.measurements.unshift({date:new Date().toISOString(),weight});
+ data.profile=data.profile||{};data.profile.weight=String(weight);
+ save();render();alert('Текущий вес сохранён в истории замеров.');
 }
 function savePersonalBodyGoal(){
  const goal=document.getElementById('personalMainGoal')?.value||'Общая активность';
@@ -1307,12 +1479,12 @@ function profileHTML(){
    <label>Имя или псевдоним<input id="profileName" maxlength="30" value="${esc(p.name||'')}" placeholder="Как тебя называть" autocomplete="nickname"></label>
    <label>Уровень подготовки<select id="profileLevel"><option ${p.level==='Начинающий'?'selected':''}>Начинающий</option><option ${p.level==='Средний'?'selected':''}>Средний</option><option ${p.level==='Продвинутый'?'selected':''}>Продвинутый</option></select></label>
    <label>Рост, см<input id="profileHeight" type="number" inputmode="decimal" min="100" max="230" step="1" value="${esc(p.height||'')}" placeholder="Например, 175"><small class="profile-hint">Допустимо от 100 до 230 см</small></label>
-   <p class="profile-note" style="grid-column:1/-1">Вес и спортивные цели теперь находятся в разделе «Мои цели» — вводить их здесь повторно не нужно.</p>
+   <p class="profile-note" style="grid-column:1/-1">Вес и параметры тела фиксируются в истории замеров ниже. Спортивные цели собраны в отдельном блоке профиля.</p>
   </div>
   <div class="actions" style="margin-top:14px"><button onclick="saveProfile()">Сохранить профиль</button></div>
   <hr><h3 class="profile-section-title">Оформление</h3><div class="theme-switch" role="group" aria-label="Тема приложения"><button type="button" class="${p.theme==='dark'?'':'secondary'}" aria-pressed="${p.theme==='dark'}" onclick="setTheme('dark')">🌙 Тёмная</button><button type="button" class="${p.theme==='light'?'':'secondary'}" aria-pressed="${p.theme==='light'}" onclick="setTheme('light')">☀️ Светлая</button></div><p class="profile-note">Тема сохраняется на этом устройстве и применяется ко всем разделам.</p>
   <p class="profile-note">Профиль хранится на этом устройстве и включается в резервную копию Gymtrack.</p>
- </section>`;
+ </section>${goalsManagerHTML()}`;
 }
 function chooseProfileAvatar(id){if(!profileAvatars.some(([key])=>key===id))return;data.profile.avatar=id;save();render()}
 function saveProfile(){
@@ -1373,7 +1545,7 @@ if(tab==='awards'){app.innerHTML=awardsHTML()}
 if(tab==='progress'){
 const exercises=allExercises().slice().sort((a,b)=>a.name.localeCompare(b.name,'ru'));
 const chosen=window.progressExerciseId||'all';
-app.innerHTML=`<section class="progress-hero"><div class="progress-hero-kicker">YOUR JOURNEY</div><div class="progress-hero-spark" aria-hidden="true">✧</div><h2>Твой прогресс</h2><p>Не сравнивай себя с другими. Замечай, как растёшь ты.</p><div class="progress-hero-bottom"><span>EVERY REP COUNTS</span><span>♡</span></div></section><div id="monthlyReportBox">${monthlyReportHTML()}</div>${periodComparisonHTML()}${cardioAnalyticsHTML()}${goalsManagerHTML()}
+app.innerHTML=`<section class="progress-hero"><div class="progress-hero-kicker">YOUR JOURNEY</div><div class="progress-hero-spark" aria-hidden="true">✧</div><h2>Твой прогресс</h2><p>Не сравнивай себя с другими. Замечай, как растёшь ты.</p><div class="progress-hero-bottom"><span>EVERY REP COUNTS</span><span>♡</span></div></section><div id="monthlyReportBox">${monthlyReportHTML()}</div>${muscleAnalyticsHTML()}${muscleBodyMapHTML()}${periodComparisonHTML()}${cardioAnalyticsHTML()}
 <div class="card"><div class="row"><div><b>Нагрузки по упражнениям</b><div class="muted small">Сравнивай рабочий вес от тренировки к тренировке</div></div><span class="accent">↗</span></div>
 <label for="progressExercise">Упражнение</label><select id="progressExercise" onchange="window.progressExerciseId=this.value;renderProgressExercise(this.value)"><option value="all" ${chosen==='all'?'selected':''}>Все упражнения с историей</option>${exercises.map(e=>`<option value="${esc(e.id)}" ${chosen===e.id?'selected':''}>${esc(e.name)}</option>`).join('')}</select>
 <div id="exerciseProgressContent">${progressExerciseHTML(chosen)}</div></div>
