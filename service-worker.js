@@ -1,5 +1,7 @@
-const CACHE_NAME = 'gymtrack-v0.5.26-shell';
+const CACHE_NAME = 'gymtrack-v0.6.76-shell';
+
 const BASE = '/Gymtrack/';
+
 const APP_SHELL = [
   BASE,
   BASE + 'index.html',
@@ -39,7 +41,6 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin || !url.pathname.startsWith(BASE)) return;
-
   event.respondWith((async () => {
     const cached = await caches.match(request);
     if (cached) return cached;
